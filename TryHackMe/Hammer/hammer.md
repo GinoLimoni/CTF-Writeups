@@ -106,7 +106,7 @@ However, analysis of the response side revealed the application's secondary defe
 At this juncture, two potential methods exist to bypass the reset mechanism:
 
 - **Develop a Custom Exploit:** This involves constructing a tailored script to automate the password recovery brute-forcing process. The script would initially request a password reset and retrieve the PHPSESSID cookie. Subsequently, it would iteratively submit recovery codes in a brute-force manner, refreshing the PHPSESSID every five requests. Successful code submission is detected by observing a change in the word count of the response text. Upon completion, the script yields the valid recovery code, the PHPSESSID, and the response body. The subsequent action required is merely setting the PHPSESSID in the browser and reloading the page.
-- **IP Spoofing:** Web servers typically enforce rate limits by tracking the IP address of the incoming request. If the server can be induced to interpret each guess as originating from a distinct IP address, the rate limit will not be triggered.
+- **Burp Suite with IP Spoofing:** Web servers typically enforce rate limits by tracking the IP address of the incoming request. If the server can be induced to interpret each guess as originating from a distinct IP address, the rate limit will not be triggered.
 
 **Step 2: Bypassing the password reset mechanism**
 
